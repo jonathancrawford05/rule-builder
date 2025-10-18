@@ -1,0 +1,516 @@
+{
+  "title": "Life Insurance Underwriting Rules Engine for Substance Abuse",
+  "version": "1.0",
+  "updated": "2025-10-18",
+  "loading_scale": {
+    "description": "Loadings are expressed as percentage increases above standard rates",
+    "base_rate": "Standard Non-Tobacco rate = 100%",
+    "table_rating_explanation": "Each table level adds 25% to standard rate (Table A/1 = 125%, Table B/2 = 150%, etc.)"
+  },
+  "domains": {
+    "1_tobacco_nicotine": {
+      "name": "Tobacco/Nicotine Products",
+      "substances": ["cigarettes", "cigars", "pipe", "chewing_tobacco", "e-cigarettes", "vaping", "nicotine_patches", "nicotine_gum"],
+      "rules": [
+        {
+          "rule_id": "TN001",
+          "status": "current",
+          "frequency": "any",
+          "last_used": "0-12_months",
+          "loading": "200-300%",
+          "classification": "Standard Tobacco",
+          "notes": "All tobacco/nicotine users classified as tobacco users regardless of delivery method"
+        },
+        {
+          "rule_id": "TN002",
+          "status": "former",
+          "quit_date": "12-24_months",
+          "loading": "100%",
+          "classification": "Standard Non-Tobacco",
+          "notes": "Must be nicotine-free for 12+ months with negative cotinine test"
+        },
+        {
+          "rule_id": "TN003",
+          "status": "former",
+          "quit_date": "24-60_months",
+          "loading": "0-25%",
+          "classification": "Preferred Non-Tobacco possible",
+          "notes": "2-5 years quit may qualify for preferred rates depending on carrier"
+        },
+        {
+          "rule_id": "TN004",
+          "status": "former",
+          "quit_date": "60+_months",
+          "loading": "0%",
+          "classification": "Preferred Plus possible",
+          "notes": "5+ years quit may qualify for best rates"
+        }
+      ],
+      "special_considerations": [
+        "Vaping/e-cigarettes treated same as smoking by most carriers",
+        "Occasional cigar use (≤12/year) may get non-tobacco rates with some carriers",
+        "Smokeless tobacco sometimes has intermediate rates between smoker and non-smoker"
+      ],
+      "sources": [
+        "Policygenius - Life Insurance for Vapers",
+        "Quotacy - Smoking Cessation and Life Insurance",
+        "Multiple carrier underwriting guidelines"
+      ]
+    },
+    "2_alcohol": {
+      "name": "Alcohol",
+      "substances": ["beer", "wine", "spirits"],
+      "rules": [
+        {
+          "rule_id": "AL001",
+          "status": "current",
+          "frequency": "social/moderate",
+          "severity": "low",
+          "loading": "0%",
+          "classification": "Standard to Preferred Plus",
+          "notes": "Social drinking (1-2 drinks/day) typically no impact"
+        },
+        {
+          "rule_id": "AL002",
+          "status": "current",
+          "frequency": "heavy",
+          "severity": "high",
+          "loading": "decline",
+          "classification": "Decline",
+          "notes": "Current alcohol abuse results in decline"
+        },
+        {
+          "rule_id": "AL003",
+          "status": "former",
+          "quit_date": "0-24_months",
+          "loading": "decline",
+          "classification": "Decline",
+          "notes": "Recent recovery typically declined"
+        },
+        {
+          "rule_id": "AL004",
+          "status": "former",
+          "quit_date": "24-36_months",
+          "loading": "150-200%",
+          "classification": "Table 6-8",
+          "notes": "2-3 years sober may qualify with heavy loading"
+        },
+        {
+          "rule_id": "AL005",
+          "status": "former",
+          "quit_date": "36-60_months",
+          "loading": "50-100%",
+          "classification": "Table 2-4",
+          "notes": "3-5 years sober improves rates"
+        },
+        {
+          "rule_id": "AL006",
+          "status": "former",
+          "quit_date": "60+_months",
+          "loading": "0-50%",
+          "classification": "Standard to Table 2",
+          "notes": "5+ years may approach standard rates"
+        }
+      ],
+      "special_considerations": [
+        "DUI/DWI history adds additional loading",
+        "Participation in AA/support groups viewed favorably",
+        "Liver damage or other health complications increase loading"
+      ],
+      "sources": [
+        "Quotacy - Substance Abuse and Life Insurance",
+        "My Family Life Insurance - Substance Abuse Guidelines"
+      ]
+    },
+    "3_marijuana_cannabis": {
+      "name": "Marijuana/Cannabis",
+      "substances": ["marijuana", "cannabis", "THC", "CBD"],
+      "rules": [
+        {
+          "rule_id": "MJ001",
+          "status": "current",
+          "frequency": "occasional",
+          "last_used": "current",
+          "loading": "0-200%",
+          "classification": "Varies widely by carrier",
+          "notes": "Some carriers offer non-tobacco rates for ≤2x/month use"
+        },
+        {
+          "rule_id": "MJ002",
+          "status": "current",
+          "frequency": "daily",
+          "last_used": "current",
+          "loading": "200-300%",
+          "classification": "Standard Tobacco or Table rated",
+          "notes": "Daily use typically results in tobacco rates or table rating"
+        },
+        {
+          "rule_id": "MJ003",
+          "status": "current",
+          "frequency": "medical",
+          "loading": "varies",
+          "classification": "Based on underlying condition",
+          "notes": "Medical marijuana rated on condition being treated, not marijuana use"
+        },
+        {
+          "rule_id": "MJ004",
+          "status": "former",
+          "quit_date": "0+_months",
+          "loading": "0%",
+          "classification": "Non-tobacco possible immediately",
+          "notes": "No waiting period required by most carriers if not current user"
+        }
+      ],
+      "special_considerations": [
+        "Method of consumption matters - smoking vs edibles/oils",
+        "THC must test negative for best rates with most carriers",
+        "Wide variation between carriers - shopping crucial",
+        "CBD oil generally not rated if no THC"
+      ],
+      "sources": [
+        "Wealthmanagement.com - Marijuana Use and Life Insurance",
+        "QuickQuote - Best Life Insurance for Marijuana Users",
+        "Quotacy - Life Insurance & Marijuana"
+      ]
+    },
+    "4_opioids": {
+      "name": "Opioids",
+      "substances": ["heroin", "oxycodone", "hydrocodone", "morphine", "fentanyl", "methadone", "buprenorphine"],
+      "rules": [
+        {
+          "rule_id": "OP001",
+          "status": "current",
+          "frequency": "any",
+          "last_used": "current",
+          "loading": "decline",
+          "classification": "Automatic Decline",
+          "notes": "Current illegal opioid use results in automatic decline"
+        },
+        {
+          "rule_id": "OP002",
+          "status": "current",
+          "frequency": "prescribed",
+          "severity": "legitimate_medical",
+          "loading": "0-100%",
+          "classification": "Based on condition",
+          "notes": "Legitimate prescription use rated on underlying condition"
+        },
+        {
+          "rule_id": "OP003",
+          "status": "former",
+          "quit_date": "0-60_months",
+          "loading": "decline",
+          "classification": "Decline",
+          "notes": "Most carriers require 5+ years clean for consideration"
+        },
+        {
+          "rule_id": "OP004",
+          "status": "former",
+          "quit_date": "60-120_months",
+          "loading": "200-400%",
+          "classification": "Table 8-16",
+          "notes": "5-10 years clean may qualify with significant loading"
+        },
+        {
+          "rule_id": "OP005",
+          "status": "former",
+          "quit_date": "120+_months",
+          "loading": "100-200%",
+          "classification": "Table 4-8",
+          "notes": "10+ years clean improves but still loaded"
+        }
+      ],
+      "special_considerations": [
+        "Methadone/Suboxone maintenance typically declined or heavily loaded",
+        "History of overdose extends waiting period",
+        "Participation in treatment programs required"
+      ],
+      "sources": [
+        "Abrams Inc - Life Insurance with Opiate Addiction",
+        "One Stop Life Insurance - Drug Addiction Guidelines"
+      ]
+    },
+    "5_stimulants": {
+      "name": "Stimulants",
+      "substances": ["cocaine", "crack", "methamphetamine", "amphetamines", "ADHD_medications"],
+      "rules": [
+        {
+          "rule_id": "ST001",
+          "status": "current",
+          "frequency": "any",
+          "last_used": "current",
+          "loading": "decline",
+          "classification": "Automatic Decline",
+          "notes": "Current illegal stimulant use results in automatic decline"
+        },
+        {
+          "rule_id": "ST002",
+          "status": "current",
+          "frequency": "prescribed",
+          "severity": "ADHD_treatment",
+          "loading": "0-25%",
+          "classification": "Standard to Preferred",
+          "notes": "Prescribed ADHD medications typically minimal impact"
+        },
+        {
+          "rule_id": "ST003",
+          "status": "former",
+          "quit_date": "0-60_months",
+          "loading": "decline",
+          "classification": "Decline",
+          "notes": "Most carriers require 5+ years clean"
+        },
+        {
+          "rule_id": "ST004",
+          "status": "former",
+          "quit_date": "60-120_months",
+          "loading": "150-300%",
+          "classification": "Table 6-12",
+          "notes": "5-10 years clean may qualify with heavy loading"
+        },
+        {
+          "rule_id": "ST005",
+          "status": "former",
+          "quit_date": "120+_months",
+          "loading": "50-150%",
+          "classification": "Table 2-6",
+          "notes": "10+ years clean significantly improves rates"
+        }
+      ],
+      "special_considerations": [
+        "Cocaine/crack use viewed very unfavorably",
+        "Methamphetamine particularly difficult to get coverage",
+        "Legal prescriptions for ADHD generally acceptable"
+      ],
+      "sources": [
+        "Simple Life Insure - Life Insurance Drug History",
+        "Bankrate - Life Insurance for Former Drug Users"
+      ]
+    },
+    "6_benzodiazepines": {
+      "name": "Benzodiazepines/Sedatives",
+      "substances": ["Xanax", "Valium", "Ativan", "Klonopin", "barbiturates"],
+      "rules": [
+        {
+          "rule_id": "BZ001",
+          "status": "current",
+          "frequency": "prescribed",
+          "severity": "anxiety_treatment",
+          "loading": "0-50%",
+          "classification": "Standard to Table 2",
+          "notes": "Prescribed use for anxiety may get standard rates"
+        },
+        {
+          "rule_id": "BZ002",
+          "status": "current",
+          "frequency": "prescribed",
+          "severity": "panic_disorder",
+          "loading": "25-100%",
+          "classification": "Standard to Table 4",
+          "notes": "Panic disorder typically prevents preferred rates"
+        },
+        {
+          "rule_id": "BZ003",
+          "status": "current",
+          "frequency": "abuse",
+          "loading": "decline",
+          "classification": "Decline",
+          "notes": "Abuse or non-prescribed use results in decline"
+        },
+        {
+          "rule_id": "BZ004",
+          "status": "former",
+          "quit_date": "0-24_months",
+          "loading": "100-200%",
+          "classification": "Table 4-8",
+          "notes": "Recent cessation still heavily loaded"
+        },
+        {
+          "rule_id": "BZ005",
+          "status": "former",
+          "quit_date": "24+_months",
+          "loading": "0-50%",
+          "classification": "Standard to Table 2",
+          "notes": "2+ years off may qualify for standard rates"
+        }
+      ],
+      "special_considerations": [
+        "Underlying mental health condition is primary rating factor",
+        "Combination with alcohol use increases loading",
+        "Prescription history closely examined"
+      ],
+      "sources": [
+        "Insurance Brokers USA - Life Insurance for Xanax Users",
+        "Policygenius - Prescription History and Life Insurance"
+      ]
+    },
+    "7_hallucinogens": {
+      "name": "Hallucinogens",
+      "substances": ["LSD", "psilocybin", "PCP", "ketamine", "MDMA"],
+      "rules": [
+        {
+          "rule_id": "HL001",
+          "status": "current",
+          "frequency": "any",
+          "loading": "decline",
+          "classification": "Automatic Decline",
+          "notes": "Current use results in automatic decline"
+        },
+        {
+          "rule_id": "HL002",
+          "status": "former",
+          "quit_date": "0-60_months",
+          "loading": "decline",
+          "classification": "Decline",
+          "notes": "Most carriers require 5+ years clean"
+        },
+        {
+          "rule_id": "HL003",
+          "status": "former",
+          "quit_date": "60+_months",
+          "loading": "100-200%",
+          "classification": "Table 4-8",
+          "notes": "5+ years clean may qualify with loading"
+        }
+      ],
+      "special_considerations": [
+        "Viewed similarly to other illegal drugs",
+        "Medical/therapeutic use not yet recognized by most carriers",
+        "Mental health history important factor"
+      ],
+      "sources": [
+        "Policygenius - Life Insurance for Drug Users",
+        "Industry standard guidelines"
+      ]
+    },
+    "8_inhalants": {
+      "name": "Inhalants",
+      "substances": ["nitrous_oxide", "aerosols", "volatile_solvents", "nitrites"],
+      "rules": [
+        {
+          "rule_id": "IN001",
+          "status": "current",
+          "frequency": "any",
+          "loading": "decline",
+          "classification": "Automatic Decline",
+          "notes": "Current use results in automatic decline"
+        },
+        {
+          "rule_id": "IN002",
+          "status": "former",
+          "quit_date": "0-36_months",
+          "loading": "decline",
+          "classification": "Decline",
+          "notes": "High risk of organ damage"
+        },
+        {
+          "rule_id": "IN003",
+          "status": "former",
+          "quit_date": "36+_months",
+          "loading": "100-300%",
+          "classification": "Table 4-12",
+          "notes": "Depends on documented organ damage"
+        }
+      ],
+      "special_considerations": [
+        "High concern for brain and organ damage",
+        "Medical evaluation of lasting effects crucial",
+        "Younger age at use increases concern"
+      ],
+      "sources": [
+        "General industry guidelines",
+        "Medical underwriting manuals"
+      ]
+    },
+    "9_prescription_abuse": {
+      "name": "Prescription Drug Abuse",
+      "substances": ["pain_medications", "sleeping_pills", "ADHD_drugs", "anti-anxiety_medications"],
+      "rules": [
+        {
+          "rule_id": "RX001",
+          "status": "current",
+          "frequency": "abuse",
+          "loading": "decline",
+          "classification": "Automatic Decline",
+          "notes": "Current prescription abuse results in decline"
+        },
+        {
+          "rule_id": "RX002",
+          "status": "former",
+          "quit_date": "0-24_months",
+          "loading": "decline",
+          "classification": "Decline",
+          "notes": "Recent abuse typically declined"
+        },
+        {
+          "rule_id": "RX003",
+          "status": "former",
+          "quit_date": "24-60_months",
+          "loading": "100-200%",
+          "classification": "Table 4-8",
+          "notes": "2-5 years clean may qualify with loading"
+        },
+        {
+          "rule_id": "RX004",
+          "status": "former",
+          "quit_date": "60+_months",
+          "loading": "50-100%",
+          "classification": "Table 2-4",
+          "notes": "5+ years improves significantly"
+        }
+      ],
+      "special_considerations": [
+        "Prescription database closely monitored",
+        "Multiple prescribers red flag",
+        "Type of medication abused affects rating"
+      ],
+      "sources": [
+        "Insurance Brokers USA - Drug Abuse Guidelines",
+        "Policygenius - Prescription History"
+      ]
+    }
+  },
+  "general_underwriting_factors": {
+    "positive_factors": [
+      "Participation in support groups (AA, NA)",
+      "Stable employment history",
+      "Strong family support",
+      "No relapses",
+      "Good overall health",
+      "No DUI/legal issues"
+    ],
+    "negative_factors": [
+      "Multiple substances abused",
+      "History of overdose",
+      "Multiple rehab attempts",
+      "Concurrent mental health issues",
+      "Criminal record related to drugs",
+      "Liver/organ damage",
+      "HIV/Hepatitis C"
+    ]
+  },
+  "implementation_notes": {
+    "field_definitions": {
+      "last_used": "Date or timeframe of most recent use",
+      "quit_date": "Date or timeframe since complete cessation",
+      "status": ["current", "former", "never", "undisclosed"],
+      "frequency": ["never", "experimental", "occasional", "regular", "daily", "abuse"],
+      "severity": ["low", "moderate", "high", "dependence", "medical_treatment"]
+    },
+    "loading_calculation": "Apply highest applicable loading when multiple rules match. Loadings are multiplicative when multiple substances involved.",
+    "carrier_variation": "These are general guidelines. Individual carriers vary significantly, especially for marijuana and prescription medications.",
+    "shopping_importance": "Working with an independent broker is crucial as carrier guidelines vary widely."
+  },
+  "sources": {
+    "primary_sources": [
+      "Quotacy.com - Multiple articles on substance abuse and life insurance",
+      "Policygenius.com - Drug use and life insurance guidelines",
+      "My Family Life Insurance - Substance abuse underwriting",
+      "Insurance Brokers USA - Drug abuse and life insurance",
+      "Bankrate - Life insurance for drug users",
+      "Annuity Expert Advice - Substance abuse guidelines",
+      "Multiple carrier underwriting manuals"
+    ],
+    "methodology": "Synthesis of publicly available underwriting guidelines from major life insurance carriers and industry publications. Loadings represent typical ranges observed across multiple carriers."
+  }
+}
